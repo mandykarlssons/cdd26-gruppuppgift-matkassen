@@ -1,0 +1,1 @@
+# Innehåller klassen Campaign. Läser kunder, placerar dem i segment, visar statistik och skickar kampanjlistor.

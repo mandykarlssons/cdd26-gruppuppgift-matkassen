@@ -1,0 +1,1 @@
+# Startpunkt, den ska starta programmet, visa menyn och låter användaren välja funktioner.
