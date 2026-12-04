@@ -41,3 +41,4 @@ class OtherSubscriber(Segment):
    
     def matches(self, customer):
         return True
+    
