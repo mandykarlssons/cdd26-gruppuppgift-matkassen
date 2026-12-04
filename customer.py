@@ -36,9 +36,3 @@ class Customer:
 
     def describe(self):
         return f"Customer: {self.name}, ID: {self.customer_id}"
-
-customer1 = Customer("C001", "Hanna Ek", "Örebro", 3, 0, 649.0)
-
-print(customer1)
-print(customer1.weekly_price)
-print(customer1.describe())
