@@ -3,7 +3,6 @@ class InvalidCustomerError(Exception):
 
 class Customer:
     def __init__(self, customer_id, name, city, weeks_subscribed, skipped_weeks, weekly_price):
-        # Validering
         if not customer_id.strip():
             raise InvalidCustomerError("Customer ID cannot be empty.")
         if not name.strip():
@@ -12,8 +11,7 @@ class Customer:
             raise ValueError("Weeks subscribed cannot be negative.")
         if skipped_weeks < 0 or skipped_weeks > weeks_subscribed:
             raise ValueError("Invalid skipped weeks.")
-
-        # Attribut
+        
         self.customer_id = customer_id
         self.name = name
         self.city = city
