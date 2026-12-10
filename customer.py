@@ -1,6 +1,7 @@
 class InvalidCustomerError(Exception):
     pass
 
+
 class Customer:
     def __init__(self, customer_id, name, city, weeks_subscribed, skipped_weeks, weekly_price):
         if not customer_id.strip():
@@ -19,9 +20,11 @@ class Customer:
         self.skipped_weeks = skipped_weeks
         self.weekly_price = weekly_price
 
+
     @property
     def weekly_price(self):
         return self._weekly_price
+
 
     @weekly_price.setter
     def weekly_price(self, value):
