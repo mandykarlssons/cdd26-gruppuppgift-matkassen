@@ -1,5 +1,3 @@
-# Innehåller klassen Campaign. Läser kunder, placerar dem i segment, visar statistik och skickar kampanjlistor.
-from copy import error
 import csv
 
 from customer import Customer, InvalidCustomerError
@@ -16,6 +14,8 @@ class Campaign:
             OtherSubscriber()
         ]
     def load_customers(self, filename):
+        self.customers = []
+
         try:
             with open(filename, "r", encoding="utf-8") as file:
                 reader = csv.DictReader(file)
@@ -29,7 +29,7 @@ class Campaign:
                     "weekly_price"
                     ]
                 
-                if not all(field in reader.fieldnames for field in required_fields):
+                if not reader.fieldnames or not all(field in reader.fieldnames for field in required_fields):
                     raise ValueError("CSV-filen saknar nödvändiga fält.")
 
  
@@ -108,7 +108,10 @@ class Campaign:
                         customer.skipped_weeks,
                         customer.weekly_price
                     ])
+            return True
+            
         except OSError as error:
             print(f"Fel vid sparande av fil: {error}")
+            return False
                 
  

@@ -1,5 +1,3 @@
-
-
 from campaign import Campaign
  
  
@@ -86,15 +84,15 @@ def main():
  
                 selected_segment = campaign.segments[selected_number - 1]
  
-                campaign.save_campaign_list(
-
+                success = campaign.save_campaign_list(
                     selected_segment,
-
                     "kampanjlista.csv"
-
                 )
- 
-                print("Kampanjlistan har sparats.")
+                
+                if success:
+                    print("Kampanjlistan har sparats.")
+                else:
+                    print("Kampanjlistan kunde inte sparas.")
  
             except ValueError:
 
