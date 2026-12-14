@@ -1,4 +1,5 @@
 # Innehåller klassen Campaign. Läser kunder, placerar dem i segment, visar statistik och skickar kampanjlistor.
+from copy import error
 import csv
 
 from customer import Customer, InvalidCustomerError
@@ -87,24 +88,27 @@ class Campaign:
     def save_campaign_list(self, selected_segment, filename):
         customers = self.get_customers_in_segment(selected_segment)
 
-        with open(filename, "w", newline="", encoding="utf-8") as file:
-            writer = csv.writer(file)
-            writer.writerow([
-                "customer_id",
-                "name",
-                "city",
-                "weeks_subscribed",
-                "skipped_weeks",
-                "weekly_price"      
-            ])
-            for customer in customers:
+        try:
+            with open(filename, "w", newline="", encoding="utf-8") as file:
+                writer = csv.writer(file)
                 writer.writerow([
-                    customer.customer_id,
-                    customer.name,
-                    customer.city,
-                    customer.weeks_subscribed,
-                    customer.skipped_weeks,
-                    customer.weekly_price
+                    "customer_id",
+                    "name",
+                    "city",
+                    "weeks_subscribed",
+                    "skipped_weeks",
+                    "weekly_price"
                 ])
+                for customer in customers:
+                    writer.writerow([
+                        customer.customer_id,
+                        customer.name,
+                        customer.city,
+                        customer.weeks_subscribed,
+                        customer.skipped_weeks,
+                        customer.weekly_price
+                    ])
+        except OSError as error:
+            print(f"Fel vid sparande av fil: {error}")
                 
-
+ 
