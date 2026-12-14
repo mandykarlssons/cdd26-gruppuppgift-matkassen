@@ -1,4 +1,3 @@
-# Här ska man kunna läsa in prenumeranter, minst 12 giltiga kunder och minst en ogiltig rad
 customer_id,name,city,weeks_subscribed,skipped_weeks,weekly_price
 C001,Anna Gustafsson,Stockholm,2,0,89.0
 C002,Jan-Erik Karlsson,Stockholm,4,1,99.0
