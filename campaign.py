@@ -54,7 +54,7 @@ class Campaign:
                         self.add_customer(customer)
  
                     except (ValueError, InvalidCustomerError) as error:
-                        print(f"Fel vid inläsning av kund: {row["customer_id"]}: {error}")
+                        print(f"Fel vid inläsning av kund: {row['customer_id']}: {error}")
  
         except (FileNotFoundError, ValueError) as error:
             print(f"Fel vid inläsning av fil: {error}")
